@@ -1,6 +1,6 @@
 # ECDAT — Enterprise Cryptographic Discovery & Analysis Tool
 
-🏆 **Winner, Smart India Hackathon 2026** (Problem Statement 26164, built for NTRO)
+🏆 **1st Place, Smart India Hackathon 2026 Internals** (Problem Statement 26164, built for NTRO)
 
 ECDAT finds quantum-vulnerable cryptography in your code, scores it against Mosca's inequality, and tells you what to migrate to — as a web dashboard, an HTTP API, and now a standalone `pip install ecdat` command-line tool with an animated terminal UI.
 
