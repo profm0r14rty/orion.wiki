@@ -1,31 +1,59 @@
-# ECDAT — Enterprise Cryptographic Discovery & Analysis Tool
+# Orion
 
-🏆 **1st Place, Smart India Hackathon 2026 Internals** (Problem Statement 26164, built for NTRO)
+Offline quantum-vulnerable cryptography scanning, Mosca risk scoring and CycloneDX 1.6 CBOM export in one Rust binary.
 
-ECDAT finds quantum-vulnerable cryptography in your code, scores it against Mosca's inequality, and tells you what to migrate to — as a web dashboard, an HTTP API, and now a standalone `pip install ecdat` command-line tool with an animated terminal UI.
+https://raw.githubusercontent.com/profm0r14rty/orion/rust/docs/media/logo/orion-logo-light.png
 
-```bash
-pipx install ecdat
-ecdat demo
-```
+Orion finds quantum-vulnerable cryptography in source code, configuration and dependency manifests. It scores every finding with Mosca's inequality, names the NIST post-quantum replacement and exports a CycloneDX 1.6 CBOM. It runs offline as a single Rust binary with its rule packs and demo project embedded.
 
-## Get started
-| I want to… | Go to |
-|---|---|
-| Install the CLI | [Installation](Installation) |
-| See every command and flag | [CLI Reference](CLI-Reference) |
-| Take the terminal UI for a spin | [TUI Guide](TUI-Guide) |
-| Understand how it's built | [Architecture](Architecture) |
-| Know what it does and doesn't do with my code | [Security & Trust](Security) |
-| Ask a quick question | [FAQ](FAQ) |
-| See what's next | [Roadmap](Roadmap) |
-| Help out | [Contributing](Contributing) |
+Current version:
 
-## What it is
-- **Discovery** — static analysis across Python, JavaScript/TypeScript, Java, Go and more, finding uses of RSA, ECC, DSA, DH, MD5, SHA-1, DES/3DES and other algorithms a quantum computer (Shor) or classical cryptanalysis already threatens.
-- **Risk scoring** — every finding is scored against **Mosca's inequality** (X: how long the data must stay secret, Y: how long migration takes, Z: when a cryptographically relevant quantum computer is expected) to say how urgent it really is, not just what's old.
-- **Output that fits your workflow** — a CycloneDX 1.6 **CBOM** (Cryptographic Bill of Materials), SARIF for GitHub code scanning, JSON, Markdown, self-contained HTML, or a plain-English summary.
-- **Three ways to use it** — the [live web dashboard](../..#readme), the FastAPI backend, or `pip install ecdat` for a fully offline command-line scanner with a full-screen terminal UI.
+0.1.0-dev
 
-## Links
-[PyPI](https://pypi.org/project/ecdat/) · [Live demo](../..#readme) · [Issues](../../issues) · [Security policy](../../blob/main/SECURITY.md) · [Changelog](../../blob/main/CHANGELOG.md) · [License (MIT)](../../blob/main/LICENSE)
+## Start here
+
+| If you want to | Read |
+| --- | --- |
+| Install Orion | [Installation](Installation) |
+| Run a first scan | [Getting started](Getting-Started) |
+| Open the dashboard | [TUI guide](TUI-Guide) |
+
+## Page map
+
+### Learn
+
+| Page | What it covers |
+| --- | --- |
+| [Getting started](Getting-Started) | Install Orion and walk through the demo, a real scan, `explain` and a CBOM export. |
+| [Installation](Installation) | Channels, prerequisites, verification, upgrades and uninstalls. |
+| [TUI guide](TUI-Guide) | The dashboard screens, tabs, themes, motion and keymap. |
+| [FAQ](FAQ) | Short answers about telemetry, Argus, languages, CBOM and determinism. |
+| [Troubleshooting](Troubleshooting) | Boxes on Windows, TUI terminal errors, piped colour, rules that miss and exit codes. |
+
+### Reference
+
+| Page | What it covers |
+| --- | --- |
+| [CLI reference](CLI-Reference) | Every command, flag and exit code, generated from the parser. |
+| [Rules reference](Rules-Reference) | The rule families embedded in this build and their NIST targets. |
+| [Output formats](Output-Formats) | Pretty, JSON, CBOM, SARIF, Markdown, HTML and summary output. |
+| [Risk model](Risk-Model) | Quantum-vulnerable, classically broken and Mosca urgency, kept as separate concepts. |
+
+### Operate
+
+| Page | What it covers |
+| --- | --- |
+| [CI integration](CI-Integration) | Gating a pipeline on `--fail-on` and keeping a CBOM artifact. |
+| [Performance](Performance) | Measured speed on the pinned corpus, regenerated from the benchmark report, with its limits. |
+| [Security model](Security-Model) | The threat model, the test that proves each mitigation, and the offline guarantee. |
+
+### Project
+
+| Page | What it covers |
+| --- | --- |
+| [Architecture](Architecture) | The layers, the scan data flow, the `Scanner` trait and determinism. |
+| [Writing rules](Writing-Rules) | Adding a TOML rule with positive and negative test snippets. |
+| [Roadmap](Roadmap) | The v0.2 planning list, labelled as plans rather than promises. |
+| [Contributing](Contributing) | Build, test, add a rule and sign off the DCO. |
+| [Orion and Argus](Orion-and-Argus) | The free line, the commercial features and the no-licence-check promise. |
+| [Brand](Brand) | Logo files, palette tokens, usage rules and the trademark note. |

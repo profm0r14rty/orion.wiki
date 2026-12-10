@@ -1,14 +1,20 @@
 # Roadmap
 
-Shipped so far:
-- **v0.2.0** — `ecdat` CLI (`scan`, `demo`, `about`, `help`, `doctor`, `version`), gradient banner, animated 3D globe, CBOM/JSON/summary output.
-- **v0.3.0** — history & reports (Markdown/HTML/SARIF), `rules`/`explain`/`mosca`, one-command installers, CI across Linux/macOS/Windows, and a full animated Textual TUI (spinning globe & torus, padlock verdict emblem, Mosca timeline, filtering/sorting, export, history, command palette, theming).
+> **These are plans, not promises.** The list records intent from the V1 playbook. Items can move, change shape or be dropped, and no date on this page is a commitment.
 
-Under consideration for what's next (no committed dates — opened as [issues](../../issues) as they're picked up):
-- Broader language/framework coverage for the signature database
-- A ready-made GitHub Action wrapping `ecdat scan --fail-on ... -f sarif`
-- Baseline/suppression support for adopting the CI gate on an existing codebase without fixing everything at once
-- Dependency-manifest-only scanning mode (no source checkout needed)
-- Package-manager-native installs (Homebrew, Scoop, AUR)
+The current build is `0.1.0-dev`. The four items below are the v0.2 planning list.
 
-Have a request? Open an [issue](../../issues) — this list reflects real usage, not a fixed plan.
+| Planned item | What it would add | Why it is on the list |
+| --- | --- | --- |
+| GitHub Action | A first-party action that installs Orion, runs a scan, uploads SARIF and the CBOM, and gates on `--fail-on`. | The [CI integration](CI-Integration) recipes work today, but each repository has to copy the steps. |
+| Tier-2 languages | Detection and syntax confirmation beyond the current Python, JavaScript, TypeScript, Java, Go, C, C++, Rust and configuration set. | More repositories become useful without a separate scanner. The exact language list is not fixed. |
+| CycloneDX 1.7 flag | An opt-in export for CycloneDX 1.7 once the schema is vendored and validated. | 1.6 stays the default until the 1.7 contract and validation tests are ready. |
+| SBOM correlation | Relate manifest findings to components in an existing SBOM. | A CBOM next to an SBOM is more useful when the dependency identities line up. |
+
+## Not planned
+
+Orion stays a local, offline scanner. The roadmap does not add telemetry, update checks or a licence gate. The paid features that need history, remediation plans and teams live in Argus, not in this repository; see [Orion and Argus](Orion-and-Argus).
+
+## How to follow progress
+
+The repository history is the source of truth for what landed. The [architecture](Architecture) page records the current layers, and the [contributing](Contributing) page explains how a change becomes part of the next build.
